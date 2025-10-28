@@ -1,0 +1,224 @@
+/* Variables para facilitar la modificación de colores */
+:root {
+  --color-primary: #8b0000; /* Un rojo oscuro elegante */
+  --color-secondary: #f4f4f4; /* Fondo claro */
+  --color-text: #333;
+  --font-elegant: "Cormorant Garamond", serif;
+}
+
+/* Reset básico y configuración de fuente */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-elegant);
+  line-height: 1.6;
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  overflow-x: hidden; /* Evitar barras de desplazamiento horizontales */
+}
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* --- Encabezado Elegante (Hero) --- */
+.hero-section {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.initial {
+  font-size: 8em; /* Gran tamaño para la inicial 'C' */
+  color: var(--color-primary);
+  display: block;
+  line-height: 0.7;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+.hero-content h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin-top: -10px; /* Acercar al inicial */
+  color: var(--color-text);
+}
+
+.hero-content h2 {
+  font-size: 1.2em;
+  font-weight: 400;
+  color: #666;
+  border-bottom: 1px solid var(--color-primary);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* --- Sección de Mensaje --- */
+.message {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid var(--color-primary);
+}
+
+.message p {
+  margin-bottom: 1.5em;
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+.highlight {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-style: italic;
+  display: block; /* Para que resalte aún más */
+  margin-top: 10px;
+}
+
+.emoji {
+  font-size: 1.1em;
+}
+
+/* --- Galería de Flores (Tulipanes y Orquídeas) --- */
+.flower-gallery {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 40px 0;
+  font-size: 4em;
+  animation: bounceIn 1s ease-out; /* Animación de entrada */
+}
+
+/* --- Pie de Página --- */
+.footer-note {
+  text-align: center;
+  padding: 20px 0;
+  font-style: italic;
+  color: #666;
+  border-top: 1px solid #ddd;
+  margin-top: 40px;
+}
+
+/* --- Botón de Música --- */
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: var(--color-primary);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s;
+}
+
+.music-toggle:hover {
+  background-color: #a02020;
+}
+
+/* --- Animaciones de Fondo (Corazones/Flores) --- */
+.animation-area {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Permite hacer clic en el contenido debajo */
+  z-index: -1; /* Mantiene la animación detrás del contenido */
+  overflow: hidden;
+}
+
+.animated-item {
+  position: absolute;
+  color: var(--color-primary);
+  animation: fall-and-sway 15s linear infinite; /* Animación principal */
+  opacity: 0; /* Inicia invisible */
+  will-change: transform, opacity;
+}
+
+/* Keyframes para la caída y el balanceo con elegancia */
+@keyframes fall-and-sway {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(calc(var(--sway-distance) * -1), 50vh, 0)
+      rotate(var(--sway-rotation));
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* Animación de entrada para el texto (opcional) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message p {
+  opacity: 0; /* Oculta los párrafos al inicio */
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Aplicar retraso a los párrafos para un efecto de escritura/aparición */
+.message p:nth-child(1) {
+  animation-delay: 0.5s;
+}
+.message p:nth-child(2) {
+  animation-delay: 1s;
+}
+.message p:nth-child(3) {
+  animation-delay: 1.5s;
+}
+.message p:nth-child(4) {
+  animation-delay: 2s;
+}
+.message p:nth-child(5) {
+  animation-delay: 2.5s;
+}
+
+/* Media Query para Responsiveness (Celulares) */
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: 2em;
+  }
+  .initial {
+    font-size: 6em;
+  }
+  .message p {
+    font-size: 1.4em;
+  }
+  .flower-gallery {
+    font-size: 3em;
+  }
+}
